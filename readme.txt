@@ -1,6 +1,5 @@
 === JustImmo Grid View ===
 Contributors: florianschauer
-Donate link: https://paypal.me/florianschauer
 Tags: real estate, properties, justimmo, grid, filter, responsive, listings
 Requires at least: 5.0
 Tested up to: 6.4
