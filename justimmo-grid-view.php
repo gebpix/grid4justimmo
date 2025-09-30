@@ -945,11 +945,8 @@ class JustImmoGridView {
         
         // Cache verwenden wenn vorhanden (jetzt mit korrektem filter-spezifischem Cache-Key)
         if ($cached_data !== false) {
-            error_log('JustImmo API Debug - Using cached data for filters: ' . print_r($filters, true));
             return $cached_data;
         }
-        
-        error_log('JustImmo API Debug - No cache found, making API request for filters: ' . print_r($filters, true));
         
         $username = get_option('justimmo_api_username');
         $password = get_option('justimmo_api_password');
@@ -1014,18 +1011,15 @@ class JustImmoGridView {
         // PLZ-Werte deduplizieren und zur API hinzufügen
         if (!empty($all_plz_values)) {
             $all_plz_values = array_unique($all_plz_values);
-            error_log('JustImmo API Debug - PLZ Values for API: ' . print_r($all_plz_values, true));
             
             // JustImmo API unterstützt PLZ-Filter über filter[plz][] Array-Notation für mehrere Werte
             if (count($all_plz_values) == 1) {
                 // Einzelner PLZ-Wert
                 $query_params['filter[plz]'] = $all_plz_values[0];
-                error_log('JustImmo API Debug - Single PLZ Filter: filter[plz]=' . $all_plz_values[0]);
             } else {
                 // Mehrere PLZ-Werte mit Array-Notation
                 // PHP's http_build_query automatisch konvertiert Arrays zu [0], [1], etc.
                 $query_params['filter[plz]'] = $all_plz_values;
-                error_log('JustImmo API Debug - Multiple PLZ Filter: filter[plz][]=' . implode(',', $all_plz_values));
             }
         }
         
@@ -1033,17 +1027,7 @@ class JustImmoGridView {
             $api_url .= '?' . http_build_query($query_params);
         }
         
-        // Debug: API-URL und Parameter loggen
-        error_log('JustImmo API Debug - URL: ' . $api_url);
-        error_log('JustImmo API Debug - Query Params: ' . print_r($query_params, true));
-        error_log('JustImmo API Debug - All Filters: ' . print_r($filters, true));
-        
-        // Zusätzliches Debug: Prüfen ob PLZ-Filter wirklich in der URL ist
-        if (strpos($api_url, 'filter[plz]') !== false) {
-            error_log('JustImmo API Debug - PLZ Filter ist in der URL enthalten');
-        } else {
-            error_log('JustImmo API Debug - WARNUNG: PLZ Filter ist NICHT in der URL enthalten!');
-        }
+
         
         $response = wp_remote_get($api_url, array(
             'headers' => array(
@@ -1053,45 +1037,23 @@ class JustImmoGridView {
         ));
         
         if (is_wp_error($response)) {
-            error_log('JustImmo API Debug - API Error: ' . $response->get_error_message());
             return array();
         }
         
         $response_code = wp_remote_retrieve_response_code($response);
-        error_log('JustImmo API Debug - Response Code: ' . $response_code);
         
         $body = wp_remote_retrieve_body($response);
-        error_log('JustImmo API Debug - Response Body Length: ' . strlen($body));
-        
-        // Debug: Bei PLZ-Filter die ersten 1000 Zeichen der API-Antwort loggen
-        if (!empty($filters['plz_codes']) || !empty($filters['plz'])) {
-            error_log('JustImmo API Debug - Response Body (first 1000 chars): ' . substr($body, 0, 1000));
-        }
         
         $properties = $this->parse_xml_response($body, $thumbnail_size);
-        error_log('JustImmo API Debug - Parsed Properties Count: ' . count($properties));
-        
-        // Debug: PLZ-Werte der zurückgegebenen Immobilien loggen
-        if (!empty($properties) && !empty($filters)) {
-            $returned_plz = array();
-            foreach ($properties as $property) {
-                if (!empty($property['plz'])) {
-                    $returned_plz[] = $property['plz'];
-                }
-            }
-            error_log('JustImmo API Debug - Returned PLZ values: ' . implode(', ', array_unique($returned_plz)));
-        }
         
         // Cache immer speichern (mit filter-spezifischem Cache-Key)
         $cache_duration = get_option('justimmo_cache_duration', 3600);
         set_transient($cache_key, $properties, $cache_duration);
-        error_log('JustImmo API Debug - Cached ' . count($properties) . ' properties with key: ' . $cache_key);
         
         // Bei Cache-Erneuerung automatische Validierung starten (nur bei load_all)
         if ($load_all && !empty($properties)) {
             // Validierung als Background-Task planen um Performance nicht zu beeinträchtigen
             wp_schedule_single_event(time() + 60, 'justimmo_validate_properties_cache_refresh');
-            error_log('JustImmo: Scheduled property validation after cache refresh (' . count($properties) . ' properties)');
         }
         
         return $properties;
@@ -1802,7 +1764,6 @@ class JustImmoGridView {
                       if ($property['id'] == $property_id) {
                           $found_in_cache = true;
                           echo '<p style="color: green;">✓ Found in cache</p>';
-                          echo '<pre>' . print_r($property, true) . '</pre>';
                           break;
                       }
                   }
@@ -1844,7 +1805,7 @@ class JustImmoGridView {
                           $property = $this->parse_single_property_xml($body);
                           if ($property) {
                               echo '<h4>Parsed Property Data:</h4>';
-                              echo '<pre>' . print_r($property, true) . '</pre>';
+                              echo '<p>Property data parsed successfully.</p>';
                               
                               // Validierung prüfen
                               echo '<h4>Validation Check:</h4>';
@@ -1871,7 +1832,6 @@ class JustImmoGridView {
               
               if ($property) {
                   echo '<p style="color: green;">✓ get_single_property() returned data</p>';
-                  echo '<pre>' . print_r($property, true) . '</pre>';
               } else {
                   echo '<p style="color: red;">✗ get_single_property() returned null</p>';
               }
@@ -1947,9 +1907,7 @@ function convert_region_keys_to_plz($region_keys) {
     // Das Plugin verwendet jetzt ausschließlich das dynamische PLZ-System.
     // Region-Keys werden vom Frontend nicht mehr gesendet.
     
-    if (defined('WP_DEBUG') && WP_DEBUG) {
-        error_log('JustImmo Debug: convert_region_keys_to_plz called with legacy region keys: ' . print_r($region_keys, true));
-    }
+
     
     // Rückgabe eines leeren Arrays, da diese Funktion nicht mehr benötigt wird
     return array();
@@ -1990,10 +1948,7 @@ function justimmo_filter_properties() {
         $justimmo_plugin = new JustImmoGridView();
     }
     
-    // Debug logging for development (remove in production)
-    if (defined('WP_DEBUG') && WP_DEBUG) {
-        error_log('JustImmo Filter Debug - POST Data: ' . print_r($_POST, true));
-    }
+
     
     // Get configurable maximum values from plugin settings
     $price_max_setting = absint(get_option('justimmo_price_max', 500000));
@@ -2082,17 +2037,12 @@ function justimmo_filter_properties() {
     if (!empty($_POST['plz_filter']) && $_POST['plz_filter'] !== '') {
         $plz_filter_raw = sanitize_text_field($_POST['plz_filter']);
         
-        // Debug logging for development (remove in production)
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            error_log('JustImmo PLZ Filter Debug - Raw PLZ Filter Data: ' . $plz_filter_raw);
-        }
+
         
         $filter_values = explode(',', $plz_filter_raw);
         $filter_values = array_filter(array_map('trim', $filter_values));
         
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            error_log('JustImmo PLZ Filter Debug - Processed Filter Values: ' . print_r($filter_values, true));
-        }
+
         
         if (!empty($filter_values)) {
             $plz_codes = array();
@@ -2102,15 +2052,9 @@ function justimmo_filter_properties() {
                 
                 // Check if it's a direct postal code (4-digit number for Austria)
                 if (preg_match('/^\d{4}$/', $sanitized_value)) {
-                    if (defined('WP_DEBUG') && WP_DEBUG) {
-                        error_log('JustImmo PLZ Filter Debug - Direct postal code detected: ' . $sanitized_value);
-                    }
                     $plz_codes[] = $sanitized_value;
                 } else {
                     // Treat as region key
-                    if (defined('WP_DEBUG') && WP_DEBUG) {
-                        error_log('JustImmo PLZ Filter Debug - Region key detected: ' . $sanitized_value);
-                    }
                     
                     // Only call conversion function if it exists
                     if (function_exists('convert_region_keys_to_plz')) {
@@ -2122,35 +2066,15 @@ function justimmo_filter_properties() {
                 }
             }
             
-            if (defined('WP_DEBUG') && WP_DEBUG) {
-                error_log('JustImmo PLZ Filter Debug - Final PLZ Codes: ' . print_r($plz_codes, true));
-            }
+
             
             if (!empty($plz_codes)) {
                 $filters['plz_codes'] = array_unique($plz_codes);
-                if (defined('WP_DEBUG') && WP_DEBUG) {
-                    error_log('JustImmo PLZ Filter Debug - PLZ Codes added to filters: ' . implode(',', $filters['plz_codes']));
-                }
-            } else {
-                if (defined('WP_DEBUG') && WP_DEBUG) {
-                    error_log('JustImmo PLZ Filter Debug - No PLZ codes received after conversion');
-                }
             }
-        } else {
-            if (defined('WP_DEBUG') && WP_DEBUG) {
-                error_log('JustImmo PLZ Filter Debug - No valid filter values after processing');
-            }
-        }
-    } else {
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            error_log('JustImmo PLZ Filter Debug - No plz_filter parameter received or empty');
         }
     }
     
-    // Debug logging for development (remove in production)
-    if (defined('WP_DEBUG') && WP_DEBUG) {
-        error_log('JustImmo Filter Debug - Filters: ' . print_r($filters, true));
-    }
+
     
     // Retrieve properties with applied filters
     $properties = $justimmo_plugin->get_properties('medium', $filters);
