@@ -1,0 +1,231 @@
+# German translation for JustImmo Grid View
+# Copyright (C) 2024 JustImmo Grid View
+# This file is distributed under the same license as the JustImmo Grid View package.
+msgid ""
+msgstr ""
+"Project-Id-Version: JustImmo Grid View 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-09-29 10:48+0000\n"
+"PO-Revision-Date: 2024-09-29 10:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Manual\n"
+
+#: justimmo-grid-view.php:202
+msgid "API Settings"
+msgstr "API-Einstellungen"
+
+#: justimmo-grid-view.php:209
+msgid "Filter Slider Settings"
+msgstr "Filter-Slider-Einstellungen"
+
+#: justimmo-grid-view.php:217
+msgid "Color Settings"
+msgstr "Farbeinstellungen"
+
+#: justimmo-grid-view.php:233
+msgid "API Username"
+msgstr "API-Benutzername"
+
+#: justimmo-grid-view.php:240
+msgid "API Password"
+msgstr "API-Passwort"
+
+#: justimmo-grid-view.php:247
+msgid "Cache Duration (Seconds)"
+msgstr "Cache-Dauer (Sekunden)"
+
+#: justimmo-grid-view.php:254
+msgid "How long should the property data be cached? (Default: 3600 seconds = 1 hour)"
+msgstr "Wie lange sollen die Immobiliendaten zwischengespeichert werden? (Standard: 3600 Sekunden = 1 Stunde)"
+
+#: justimmo-grid-view.php:261
+msgid "Price Maximum (€)"
+msgstr "Preis Maximum (€)"
+
+#: justimmo-grid-view.php:268
+msgid "Area Maximum (m²)"
+msgstr "Fläche Maximum (m²)"
+
+#: justimmo-grid-view.php:275
+msgid "Rooms Maximum"
+msgstr "Zimmer Maximum"
+
+#: justimmo-grid-view.php:282
+msgid "Maximum Number of Results"
+msgstr "Maximale Anzahl der Ergebnisse"
+
+#: justimmo-grid-view.php:289
+msgid "Primary Color (Buttons, Active Elements)"
+msgstr "Primärfarbe (Buttons, Aktive Elemente)"
+
+#: justimmo-grid-view.php:296
+msgid "Secondary Color (Hover Effects)"
+msgstr "Sekundärfarbe (Hover-Effekte)"
+
+#: justimmo-grid-view.php:303
+msgid "Slider Color"
+msgstr "Slider-Farbe"
+
+#: justimmo-grid-view.php:310
+msgid "Text Color"
+msgstr "Textfarbe"
+
+#: justimmo-grid-view.php:317
+msgid "Border Color"
+msgstr "Rahmenfarbe"
+
+#: justimmo-grid-view.php:324
+msgid "Accent Color (Badges, Highlights)"
+msgstr "Akzentfarbe (Badges, Hervorhebungen)"
+
+#: justimmo-grid-view.php:183
+msgid "JustImmo Settings"
+msgstr "JustImmo Einstellungen"
+
+#: justimmo-grid-view.php:183
+msgid "JustImmo"
+msgstr "JustImmo"
+
+#: justimmo-grid-view.php:1395
+#: justimmo-grid-view.php:1413
+#: templates/property-detail.php:45
+#: templates/property-detail.php:49
+msgid "per month"
+msgstr "pro Monat"
+
+#: justimmo-grid-view.php:1397
+#: templates/property-detail.php:47
+msgid "Total rent:"
+msgstr "Gesamtmiete:"
+
+#: justimmo-grid-view.php:1405
+#: templates/property-detail.php:53
+msgid "Rooms"
+msgstr "Zimmer"
+
+#: templates/property-detail.php:15
+#: templates/property-detail.php:65
+msgid "Back to overview"
+msgstr "Zurück zur Übersicht"
+
+#: templates/property-detail.php:25
+msgid "Property No:"
+msgstr "Objekt-Nr.:"
+
+#: templates/property-detail.php:29
+msgid "Updated:"
+msgstr "Aktualisiert:"
+
+#: templates/property-detail.php:122
+msgid "Price"
+msgstr "Preis"
+
+#: justimmo-grid-view.php:881
+msgid "Price"
+msgstr "Preis"
+
+#: justimmo-grid-view.php:894
+msgid "Living Area (m²)"
+msgstr "Wohnfläche (m²)"
+
+#: justimmo-grid-view.php:907
+msgid "Rooms"
+msgstr "Zimmer"
+
+#: justimmo-grid-view.php:400
+msgid "Maximum value for the price slider in Euro (Default: 500,000)"
+msgstr "Maximalwert für den Preis-Slider in Euro (Standard: 500.000)"
+
+#: justimmo-grid-view.php:410
+msgid "Maximum value for the area slider in m² (Default: 500)"
+msgstr "Maximalwert für den Flächen-Slider in m² (Standard: 500)"
+
+#: justimmo-grid-view.php:426
+msgid "Maximum value for the rooms slider (Default: 10)"
+msgstr "Maximalwert für den Zimmer-Slider (Standard: 10)"
+
+#: justimmo-grid-view.php:450
+msgid "Customize the colors of the filter tool to match your design."
+msgstr "Passen Sie die Farben des Filter-Tools an Ihr Design an."
+
+#: justimmo-grid-view.php:347
+msgid "Enter your JustImmo API credentials here."
+msgstr "Geben Sie hier Ihre JustImmo API-Zugangsdaten ein."
+
+#: justimmo-grid-view.php:387
+msgid "Set the maximum values for the filter sliders here."
+msgstr "Legen Sie hier die Maximalwerte für die Filter-Slider fest."
+
+#: justimmo-grid-view.php:439
+msgid "Maximum number of properties displayed after filtering (0 = show all, Default: 0)"
+msgstr "Maximale Anzahl der Immobilien nach der Filterung (0 = alle anzeigen, Standard: 0)"
+
+#: justimmo-grid-view.php:463
+msgid "Main color for buttons and active elements (Default: #007cba)"
+msgstr "Hauptfarbe für Buttons und aktive Elemente (Standard: #007cba)"
+
+#: justimmo-grid-view.php:476
+msgid "Color for hover effects and accents (Default: #005a87)"
+msgstr "Farbe für Hover-Effekte und Akzente (Standard: #005a87)"
+
+#: justimmo-grid-view.php:489
+msgid "Color for the range sliders (Default: #007cba)"
+msgstr "Farbe für die Bereichs-Slider (Standard: #007cba)"
+
+#: justimmo-grid-view.php:502
+msgid "Main text color (Default: #333333)"
+msgstr "Haupttextfarbe (Standard: #333333)"
+
+#: justimmo-grid-view.php:515
+msgid "Color for borders and dividers (Default: #ddd)"
+msgstr "Farbe für Rahmen und Trennlinien (Standard: #ddd)"
+
+#: justimmo-grid-view.php:528
+msgid "Color for badges and highlight elements (Default: #007cba)"
+msgstr "Farbe für Badges und Hervorhebungselemente (Standard: #007cba)"
+
+#: justimmo-grid-view.php:550
+msgid "API Connection Test"
+msgstr "API-Verbindungstest"
+
+#: justimmo-grid-view.php:556
+msgid "Cache Management"
+msgstr "Cache-Verwaltung"
+
+#: justimmo-grid-view.php:561
+msgid "Refreshes the property cache and reloads all data from the JustImmo API."
+msgstr "Aktualisiert den Immobilien-Cache und lädt alle Daten von der JustImmo API neu."
+
+#: justimmo-grid-view.php:564
+msgid "Use the shortcode"
+msgstr "Verwenden Sie den Shortcode"
+
+#: justimmo-grid-view.php:564
+msgid "to display the property grid view."
+msgstr "um die Immobilien-Rasteransicht anzuzeigen."
+
+#: justimmo-grid-view.php:565
+msgid "Optional parameters:"
+msgstr "Optionale Parameter:"
+
+#: justimmo-grid-view.php:571
+msgid "Available image sizes:"
+msgstr "Verfügbare Bildgrößen:"
+
+#: justimmo-grid-view.php:581
+msgid "Examples:"
+msgstr "Beispiele:"
+
+#: justimmo-grid-view.php:638
+msgid "Cache refreshed successfully!"
+msgstr "Cache erfolgreich aktualisiert!"
+
+#: justimmo-grid-view.php:638
+msgid "properties loaded."
+msgstr "Immobilien geladen."

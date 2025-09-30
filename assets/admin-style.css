@@ -1,0 +1,64 @@
+/**
+ * Admin Interface Styles for JustImmo Grid View Plugin
+ * 
+ * This CSS file ensures proper display of admin form elements
+ */
+
+/* Ensure admin form labels are properly displayed */
+.form-table th {
+    width: auto !important;
+    min-width: 200px;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: initial;
+}
+
+/* Fix for settings page labels */
+.justimmo-settings-page .form-table th {
+    padding-right: 20px;
+    vertical-align: top;
+}
+
+/* Ensure input descriptions are visible */
+.justimmo-settings-page .description {
+    font-style: italic;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Section headers */
+.justimmo-settings-page h2 {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Settings sections */
+.justimmo-settings-page .form-table {
+    margin-bottom: 30px;
+}
+
+/* Color picker inputs */
+.justimmo-settings-page input[type="color"] {
+    width: 60px;
+    height: 30px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+/* Number inputs */
+.justimmo-settings-page input[type="number"] {
+    width: 100px;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+    .form-table th {
+        width: auto !important;
+        padding-bottom: 10px;
+    }
+    
+    .form-table td {
+        padding-top: 0;
+    }
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Ebene_1" data-name="Ebene 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #c6dd24;
+      }
+
+      .cls-2 {
+        fill: #4ac3ff;
+      }
+
+      .cls-3 {
+        fill: #fff;
+      }
+
+      .cls-4 {
+        fill: #232991;
+      }
+
+      .cls-5 {
+        fill: #ff7b47;
+      }
+    </style>
+  </defs>
+  <rect class="cls-4" x="16.28" y="16.28" width="223.43" height="223.43" rx="28.98" ry="28.98"/>
+  <polygon class="cls-3" points="199.56 199.85 56.44 199.85 56.44 99.91 128 56.15 199.56 99.91 199.56 199.85"/>
+  <rect class="cls-5" x="111.56" y="154.16" width="32.37" height="32.12"/>
+  <rect class="cls-2" x="111.56" y="112.72" width="32.37" height="32.12"/>
+  <rect class="cls-1" x="70.01" y="154.16" width="32.37" height="32.12"/>
+  <rect class="cls-5" x="70.01" y="112.72" width="32.37" height="32.12"/>
+  <rect class="cls-2" x="153.11" y="154.16" width="32.37" height="32.12"/>
+  <rect class="cls-1" x="153.11" y="112.72" width="32.37" height="32.12"/>
+</svg>

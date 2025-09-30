@@ -1,0 +1,417 @@
+/* CSS variables for color customization */
+:root {
+    --justimmo-primary-color: #007cba;
+    --justimmo-secondary-color: #005a87;
+    --justimmo-slider-color: #007cba;
+    --justimmo-text-color: #333333;
+    --justimmo-border-color: #ddd;
+    --justimmo-accent-color: #007cba;
+}
+
+/* Filter Container */
+.justimmo-filter-container {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 8px 0;
+    margin-bottom: 15px;
+    box-shadow: none;
+    color: var(--justimmo-text-color);
+}
+
+.justimmo-filter-form {
+    max-width: 100%;
+}
+
+/* Filter Rows */
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.filter-row:last-child {
+    margin-bottom: 0;
+}
+
+/* Filter Groups */
+.filter-group {
+    flex: 1;
+    min-width: 200px;
+    max-width: 400px;
+}
+
+/* Special styling for the first row with 3 sliders */
+.filter-row:first-child .filter-group {
+    flex: 1;
+    min-width: 250px;
+    max-width: 350px;
+}
+
+/* Price Slider */
+.filter-group-price {
+    flex: 1.2;
+    min-width: 280px;
+    max-width: 380px;
+}
+
+/* Living area slider */
+.filter-group-area {
+    flex: 1.2;
+    min-width: 280px;
+    max-width: 380px;
+}
+
+/* Zimmeranzahl-Slider */
+.filter-group-rooms {
+    flex: 0.8;
+    min-width: 200px;
+    max-width: 280px;
+}
+
+/* Vermarktungsart Filter */
+.filter-group-type {
+    flex: 0 0 auto;
+    min-width: 280px;
+    max-width: 350px;
+}
+
+/* Regionen Filter */
+.filter-group-region {
+    flex: 1;
+    min-width: 300px;
+    max-width: none;
+}
+
+/* Filter Actions */
+.filter-group-actions {
+    flex: 0 0 auto;
+    min-width: 200px;
+    max-width: 250px;
+}
+
+/* Filter Actions Group */
+.filter-actions-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.filter-actions-group label {
+    visibility: hidden;
+    height: 16px;
+    margin-bottom: 4px;
+}
+
+.filter-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--justimmo-text-color);
+    font-size: 12px;
+}
+
+/* Range Slider Container */
+.range-slider-container {
+    padding: 2px 12px;
+    margin-bottom: 8px;
+}
+
+.range-slider {
+    margin: 8px 0;
+    height: 3px;
+}
+
+.range-values {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #666;
+    margin-top: 3px;
+}
+
+/* jQuery UI Slider Styling */
+.ui-slider {
+    position: relative;
+    text-align: left;
+    background: var(--justimmo-border-color);
+    border: none;
+    border-radius: 3px;
+}
+
+.ui-slider .ui-slider-handle {
+    position: absolute;
+    z-index: 2;
+    width: 12px;
+    height: 12px;
+    cursor: pointer;
+    background: var(--justimmo-slider-color);
+    border: 1px solid #fff;
+    border-radius: 50%;
+    outline: none;
+    top: -4.5px;
+    margin-left: -6px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    transition: all 0.2s ease;
+}
+
+.ui-slider .ui-slider-handle:hover,
+.ui-slider .ui-slider-handle:focus {
+    background: var(--justimmo-secondary-color);
+    transform: scale(1.1);
+}
+
+.ui-slider .ui-slider-range {
+    position: absolute;
+    z-index: 1;
+    font-size: .7em;
+    display: block;
+    border: none;
+    background: var(--justimmo-slider-color);
+    border-radius: 3px;
+}
+
+/* Toggle Group (Radio Buttons) */
+.toggle-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.toggle-option {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 6px 12px;
+    border: 1px solid var(--justimmo-border-color);
+    border-radius: 16px;
+    background: #fff;
+    transition: all 0.2s ease;
+    font-size: 12px;
+    font-weight: normal;
+    margin-bottom: 0;
+}
+
+.toggle-option:hover {
+    border-color: var(--justimmo-primary-color);
+    background: #f0f8ff;
+}
+
+.toggle-option input[type="radio"] {
+    display: none;
+}
+
+.toggle-option input[type="radio"]:checked + span {
+    color: #fff;
+}
+
+.toggle-option:has(input[type="radio"]:checked) {
+    background: var(--justimmo-primary-color);
+    border-color: var(--justimmo-primary-color);
+    color: #fff;
+}
+
+.toggle-option span {
+    transition: color 0.2s ease;
+}
+
+/* Filter Actions */
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-start;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.filter-actions-group .filter-actions {
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.filter-submit,
+.filter-reset {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 100px;
+}
+
+.filter-submit {
+    background: var(--justimmo-primary-color);
+    color: #fff;
+}
+
+.filter-submit:hover {
+    background: var(--justimmo-secondary-color);
+    transform: translateY(-1px);
+}
+
+.filter-reset {
+    background: #fff;
+    color: #fff;
+    border: 1px solid var(--justimmo-border-color);
+}
+
+.filter-reset:hover {
+    background: #fff;
+    transform: translateY(-1px);
+    border: 1px solid var(--justimmo-border-color);
+}
+
+/* Loading Indicator */
+.filter-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 6px;
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--justimmo-text-color);
+}
+
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid var(--justimmo-primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Results Container */
+.justimmo-results-container {
+    transition: opacity 0.3s ease;
+}
+
+.results-count {
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: var(--justimmo-text-color);
+    text-align: center;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.no-properties {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-size: 16px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .filter-row:first-child .filter-group {
+        min-width: 200px;
+        max-width: 280px;
+    }
+    
+    .filter-group-price,
+    .filter-group-area {
+        min-width: 230px;
+        max-width: 320px;
+    }
+    
+    .filter-group-rooms {
+        min-width: 180px;
+        max-width: 240px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .filter-row:first-child .filter-group {
+        min-width: 180px;
+        max-width: 250px;
+    }
+    
+    .filter-group-price,
+    .filter-group-area {
+        min-width: 200px;
+        max-width: 280px;
+    }
+    
+    .filter-group-rooms {
+        min-width: 160px;
+        max-width: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .filter-group,
+    .filter-row:first-child .filter-group,
+    .filter-group-type,
+    .filter-group-region,
+    .filter-group-actions {
+        min-width: 100%;
+        max-width: none;
+        flex: none;
+    }
+    
+    .filter-group-price,
+    .filter-group-area,
+    .filter-group-rooms {
+        min-width: 100%;
+        max-width: 100%;
+        flex: 1 1 100%;
+    }
+    
+    .toggle-group {
+        justify-content: center;
+    }
+    
+    .filter-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .filter-submit,
+    .filter-reset {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .justimmo-filter-container {
+        padding: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .toggle-option {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+    
+    .range-values {
+        font-size: 9px;
+    }
+}

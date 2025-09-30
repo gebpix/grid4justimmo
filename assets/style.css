@@ -1,0 +1,353 @@
+/* JustImmo Grid View Styles */
+
+/* CSS variables for color customization (fallback values) */
+:root {
+    --justimmo-primary-color: #007cba;
+    --justimmo-secondary-color: #005a87;
+    --justimmo-slider-color: #007cba;
+    --justimmo-text-color: #333333;
+    --justimmo-border-color: #ddd;
+    --justimmo-accent-color: #007cba;
+}
+
+.results-count {
+    display: none;
+}
+
+.justimmo-grid {
+    display: grid;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+/* Responsive Grid Layout */
+.justimmo-grid[data-columns="1"] {
+    grid-template-columns: 1fr;
+}
+
+.justimmo-grid[data-columns="2"] {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.justimmo-grid[data-columns="3"] {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.justimmo-grid[data-columns="4"] {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+    .justimmo-grid[data-columns="4"] {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .justimmo-grid[data-columns="3"],
+    .justimmo-grid[data-columns="4"] {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .justimmo-grid[data-columns="2"],
+    .justimmo-grid[data-columns="3"],
+    .justimmo-grid[data-columns="4"] {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Property Card Styles */
+.justimmo-property {
+    background: #fff;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.justimmo-property:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Property Image */
+.property-image {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background-color: #f8f9fa;
+}
+
+.property-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.justimmo-property:hover .property-image img {
+    transform: scale(1.05);
+}
+
+/* Property Badge (Buy/Rent) */
+.property-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    z-index: 2;
+	background-color: var(--justimmo-accent-color);
+}
+
+.property-badge.sonstiges {
+    background-color: #6c757d;
+}
+
+/* Property Content */
+.property-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.property-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0 0 15px 0;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Property Details */
+.property-details {
+    margin-bottom: 15px;
+}
+
+.property-location {
+    color: #34495e;
+    font-size: 14px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.property-location strong {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.property-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.spec-item {
+    background-color: #00000012;
+    color: var(--justimmo-text-color);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Property Price */
+.property-price {
+    background-color: #fff;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.property-price strong {
+    color: var(--justimmo-primary-color);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.property-price small {
+    display: block;
+    color: #7f8c8d;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Property Description */
+.property-description {
+    color: #6c757d;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+/* Property Meta */
+.property-meta {
+    border-top: 1px solid #e9ecef;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.property-meta small {
+    color: #868e96;
+    font-size: 11px;
+}
+
+/* Loading State */
+.justimmo-loading {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+}
+
+.justimmo-loading::before {
+    content: "⏳";
+    font-size: 24px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Error State */
+.justimmo-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #f5c6cb;
+    text-align: center;
+}
+
+/* Empty State */
+.justimmo-empty {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+.justimmo-empty::before {
+    content: "🏠";
+    font-size: 48px;
+    display: block;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+/* Admin Styles */
+.justimmo-admin-test {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+.justimmo-admin-test h3 {
+    margin-top: 0;
+    color: #495057;
+}
+
+.justimmo-admin-usage {
+    background-color: #e7f3ff;
+    border: 1px solid #b8daff;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.justimmo-admin-usage h3 {
+    margin-top: 0;
+    color: #004085;
+}
+
+.justimmo-admin-usage code {
+    background-color: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    color: #e83e8c;
+}
+
+/* Accessibility */
+.justimmo-property:focus-within {
+    outline: 2px solid var(--justimmo-primary-color);
+    outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+    .justimmo-grid {
+        display: block;
+    }
+    
+    .justimmo-property {
+        break-inside: avoid;
+        margin-bottom: 20px;
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .property-image {
+        height: auto;
+    }
+    
+    .property-image img {
+        max-height: 150px;
+    }
+}
+
+.justimmo-detail-page .spec-item{
+padding: 8px 10px !important;
+    }
+
+/* Filter Apply Button Styles */
+.justimmo-filter-container .filter-group-actions .filter-apply {
+    background-color: var(--justimmo-primary-color) !important;
+    border-color: var(--justimmo-primary-color) !important;
+    color: white !important;
+}
+
+.justimmo-filter-container .filter-group-actions .filter-apply:hover {
+    background-color: var(--justimmo-secondary-color) !important;
+    border-color: var(--justimmo-secondary-color) !important;
+}
+
+/* Filter Container Text Colors */
+.justimmo-filter-container {
+    color: var(--justimmo-text-color) !important;
+}
+
+.justimmo-filter-container .filter-group h4 {
+    color: var(--justimmo-text-color) !important;
+}
+
+/* Filter Input Field Borders */
+.justimmo-filter-container select,
+.justimmo-filter-container input[type="text"] {
+    border-color: var(--justimmo-border-color) !important;
+}
